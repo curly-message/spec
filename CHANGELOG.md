@@ -18,6 +18,26 @@ The conformance set keeps its own changelog under `conformance/`, and releases
 on its own line: it may release against a document that has not changed, and
 the document may be revised without it moving.
 
+### 3.1.3 (Unreleased)
+
+Nothing the reference implementation resolves changes. What changes is what
+an implementation resolves on a host whose numeric conversion reads integer
+text as an integer, which 3.1.2 allowed: a numeric comparison there ordered
+two integers past 2^53 that are one double, a formatting modifier formatted
+such an integer digit for digit and `-0` as `0`, and `currency` multiplied
+integers.
+
+* Section 4 says that a number is compared as a double, an IEEE 754 binary64
+  value, whatever kind of number the host's conversion yields, and that the
+  same double is the number a formatting modifier is handed. 3.1.2 required
+  "the host's ordinary numeric conversion" and named no kind of number, so a
+  host that reads `9007199254740993` as an integer selected otherwise than one
+  that reads it as the double `9007199254740992`:
+  `{{v:lt; 9007199254740993:A; 9007199254740992:B}}` rendered `B` over `0` on
+  the first and `A` on the second, where the two keys tie and source order
+  decides. `RULINGS.md` B.8 records the hosts and why the double is the
+  reading.
+
 ## 3.1.2
 
 Nothing a message resolves to changes.
