@@ -1,5 +1,35 @@
 # Changelog
 
+### 4.3.0 (Unreleased)
+
+The set pins that a number is a double, which revision 3.1.3 of the
+specification states (section 4, `RULINGS.md` B.8). Nothing the reference
+implementation resolves changes; an implementation whose host reads integer
+text as an integer fails some of the new cases, which ones depending on how
+it compares and multiplies integers, until it converts that integer to a
+double.
+
+* Five cases of `comparisons.json` pin it for the numeric comparisons, over
+  `9007199254740993` and `9007199254740992`, which are one double:
+  `comparisons/lt-keys-of-one-double-tie` and
+  `comparisons/gt-keys-of-one-double-tie` hold two such keys to a tie that
+  source order breaks; `comparisons/lt-value-and-key-of-one-double` and
+  `comparisons/gt-value-and-key-of-one-double` hold a value of the one to be
+  neither less nor greater than a key of the other; and
+  `comparisons/lt-fraction-among-keys-of-one-double` puts `9007199254740992.0`
+  between the two, the shape whose keys have no one order where an integer
+  and a double are compared as each is read.
+* `plural/number-key-of-one-double` pins it for the number key of a plural
+  selection (section 11.5), and `intl/number-is-a-double` for the number a
+  formatting modifier is handed (section 11.2): `number` over
+  `9007199254740993` asks for `9007199254740992`.
+  `intl/currency-product-is-a-double` pins that `currency` multiplies
+  doubles: `123456789` at a `ratio` of `100000007` asks for
+  `12345679764197524`, where the integers multiply to `12345679764197523`.
+* Each value past 2^53 is written as text and each expected input is a number
+  a double holds, so no case depends on what a runner's JSON decoder makes of
+  an integer no double holds.
+
 ## 4.2.0
 
 The set gains constructions at the limits: a chain of inline defaults nested

@@ -534,6 +534,19 @@
       }
     },
     {
+      "id": "plural/number-key-of-one-double",
+      "description": "A number key is compared with the value as a double, so the key 9007199254740993 equals the value 9007199254740992.",
+      "section": "11.5",
+      "message": "{{n:plural; 9007199254740993:SAME; other:OTHER;}}",
+      "payload": {
+        "n": "9007199254740992"
+      },
+      "locale": "en",
+      "expected": {
+        "output": "SAME"
+      }
+    },
+    {
       "id": "plural/number-with-an-exponent",
       "description": "A key the number test reads as a number is one, an exponent included.",
       "section": "11.5",

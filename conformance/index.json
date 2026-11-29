@@ -6,7 +6,7 @@
       "path": "fixtures/comparisons.json",
       "level": "core",
       "section": "11.1",
-      "cases": 86
+      "cases": 91
     },
     {
       "path": "fixtures/conversion.json",
@@ -60,7 +60,7 @@
       "path": "fixtures/intl.json",
       "level": "intl",
       "section": "11.2",
-      "cases": 129
+      "cases": 131
     },
     {
       "path": "fixtures/limits-extensions.json",
@@ -84,7 +84,7 @@
       "path": "fixtures/plural.json",
       "level": "intl",
       "section": "11.5",
-      "cases": 88
+      "cases": 89
     },
     {
       "path": "fixtures/reports.json",

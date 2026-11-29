@@ -934,6 +934,51 @@
       }
     },
     {
+      "id": "intl/number-is-a-double",
+      "description": "The number a formatting modifier is handed is the double the value converts to, so 9007199254740993, which no double holds, is formatted as 9007199254740992.",
+      "section": "11.2",
+      "message": "{{v:number}}",
+      "payload": {
+        "v": "9007199254740993"
+      },
+      "locale": "en",
+      "expected": {
+        "format": {
+          "api": "NumberFormat",
+          "options": {
+            "maximumFractionDigits": 2
+          },
+          "input": 9007199254740992
+        }
+      }
+    },
+    {
+      "id": "intl/currency-product-is-a-double",
+      "description": "currency multiplies doubles, so the product of two integers that passes 2^53 is the double of it: 123456789 at a ratio of 100000007 is 12345679764197524, where the integers multiply to 12345679764197523.",
+      "section": "11.2",
+      "message": "{{v:currency}}",
+      "payload": {
+        "v": 123456789
+      },
+      "props": {
+        "currency": {
+          "currency": "USD",
+          "ratio": 100000007
+        }
+      },
+      "locale": "en",
+      "expected": {
+        "format": {
+          "api": "NumberFormat",
+          "options": {
+            "style": "currency",
+            "currency": "USD"
+          },
+          "input": 12345679764197524
+        }
+      }
+    },
+    {
       "id": "intl/number-infinity",
       "description": "An infinity is not a number a formatting modifier can format, so number over Infinity takes the chain.",
       "section": "11.2",
