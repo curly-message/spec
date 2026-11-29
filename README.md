@@ -80,14 +80,32 @@ earlier version, and why the rules read as they do.
 The machine-readable identifier for the format is `curly-message`; versioned
 references use `curly-message-3`, and so on.
 
-## Reference implementation
+## Implementations
 
-[`@curly-message/parser`](https://github.com/curly-message/parsers/tree/main/js),
-the JavaScript implementation in the
-[curly-message/parsers](https://github.com/curly-message/parsers) repository,
-released on npm. It is a reference rather than the definition — an
+The format has five official implementations, one per language, in the
+[curly-message/parsers](https://github.com/curly-message/parsers) repository.
+Each runs the whole conformance set in its tests, so they resolve a message
+alike wherever the set pins the result, and part only where the format leaves it
+to the host, as in what a locale's formatting renders.
+
+| Language | Package | Registry |
+| --- | --- | --- |
+| [JavaScript](https://github.com/curly-message/parsers/tree/main/js) | `@curly-message/parser` | npm |
+| [Go](https://github.com/curly-message/parsers/tree/main/go) | `github.com/curly-message/parsers/go` | the Go module proxy |
+| [Rust](https://github.com/curly-message/parsers/tree/main/rust) | `curly-message-parser` | crates.io |
+| [Python](https://github.com/curly-message/parsers/tree/main/python) | `curly-message-parser` | PyPI |
+| [PHP](https://github.com/curly-message/parsers/tree/main/php) | `curly-message/parser` | Packagist |
+
+The JavaScript implementation is the reference rather than the definition — an
 implementation in any language that satisfies section 2 conforms, whether or
 not it shares any code with it.
+
+The linter, in the [curly-message/lint](https://github.com/curly-message/lint)
+repository, checks messages and catalogues against the format. Its rules are
+written once, in the Rust crate `curly-message-lint`, and run unchanged as a library and command on npm (`@curly-message/lint`), as rules
+for ESLint (`@curly-message/eslint-plugin`), and as the native `curly-lint`
+command for projects that install their tools with pip, the go command or
+Composer.
 
 ## Editor support
 

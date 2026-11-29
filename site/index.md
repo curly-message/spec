@@ -56,9 +56,16 @@ wrong should show as a translation that is wrong, not as a blank page.
   takes and the output and the reports it must produce, and the tree an
   implementation that offers one describes a message with.
 
-- **[An implementation](https://github.com/curly-message/parsers)**
-  `@curly-message/parser` in JavaScript, released on npm. It is a reference, not
+- **[The implementations](https://github.com/curly-message/parsers)**
+  JavaScript, Go, Rust, Python and PHP, each released to its language's
+  registry and held to the whole conformance set, so a message resolves alike
+  in all five wherever the set pins it. The JavaScript one is a reference, not
   the definition.
+
+- **[The linter](https://github.com/curly-message/lint)**
+  Messages and catalogues checked against the format by one set of rules: on
+  npm and as ESLint rules, and as a native command through pip, the go command
+  and Composer.
 
 - **[The playground](./playground.html)**
   Resolve a message against a payload in the browser, and see the string, the
