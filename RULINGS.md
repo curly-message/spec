@@ -917,3 +917,82 @@ its host or moved the cost to the common shapes. The cost is also no answer a
 case could hold an implementation to, so no fixture is added and none changes:
 the conformance set pins what a message resolves to, and a time is not
 asserted.
+
+## B.8 The kind of number a conversion yields
+
+**Observed.** Section 4 has a numeric comparison convert a value and a key by
+"the host's ordinary numeric conversion", and section 11.2 hands a formatting
+modifier the number that same conversion yields. Neither said what kind of
+number that is. Four implementations read text as a double; one read integer
+text as its host does, as an integer of 64 bits, and the two kinds part past
+2^53, where a double no longer holds every integer:
+
+```notation
+{{v:lt; 9007199254740993:A; 9007199254740992:B}}     v 0
+    a double                          ->  "A", the keys tie and the first wins
+    an integer                        ->  "B", the second key is the lesser
+{{v:lt; 9007199254740993:A; default:B}}              v "9007199254740992"
+    a double                          ->  "B"
+    an integer                        ->  "A"
+{{v:gt; 9007199254740992:A}}                         v "9007199254740993"
+    a double                          ->  ""
+    an integer                        ->  "A"
+{{v:number}}                                         v "9007199254740993", locale "en"
+    a double                          ->  "9,007,199,254,740,992"
+    an integer                        ->  "9,007,199,254,740,993"
+```
+
+The integer reading does not order every key either. That host reads
+`9007199254740992.0` as a double and compares an integer with a double as
+doubles, so among `9007199254740993`, `9007199254740992.0` and
+`9007199254740992` the first equals the second and the second the third while
+the first is greater than the third: the keys have no one order, and the
+option selected is whichever the host's sort happens to leave first.
+
+**Ruling.** A number is compared as a double, an IEEE 754 binary64 value,
+whatever kind of number the host's conversion yields, and that double is the
+number a formatting modifier is handed (section 4). An implementation whose
+host yields another kind converts it to the double nearest it first, the even
+one of two as near, which is the double a host that reads the text as a
+double arrives at: `9007199254740993` lies halfway between two doubles and is
+`9007199254740992` on each. What text is a number, and which double a text of
+more digits than a double holds reads as, stay the host's conversion's
+(section 11.2); the ruling settles the kind of number and nothing else.
+
+Two more answers follow from it and were the integer's until now. The double
+of `-0` is negative zero, as that of `-0.0` is, where an integer has one zero:
+a formatting modifier is handed negative zero for both. And `currency`
+multiplies doubles, so the product of two integers that passes 2^53 is the
+double of it: `123456789` at a `ratio` of `100000007` is
+`12345679764197524`, not the `12345679764197523` of integers. A fixture
+pins the product; none states the zero, since a fixture is JSON, whose `-0`
+not every host's reader of JSON keeps.
+
+The document did not settle it, and what does settle a conflict, taken in
+order, did: no fixture of the released set and no earlier ruling reached past
+2^53, the released reference implementation compares doubles, and so do three
+of the four other implementations. Every host the format has an
+implementation on has the double, so the reading asks nothing of a host but a
+conversion it already has, and the cases that pin it are ones every host can
+pass.
+
+Two other answers were set aside. Leaving the kind of number to the host, as
+the literal forms a conversion reads are left to it (section 11.2), would have
+one message select one option on one host and another on the next for a
+difference no author can see in the message, and would keep the comparison
+that has no order. Requiring that integers be compared exactly, at any width,
+is the answer a reader of digits might expect, but it changes what the
+released reference implementation resolves, asks every host for arithmetic
+its numbers do not have, and still leaves `9007199254740993` and
+`9007199254740992.0` to be compared as something: it belongs to a later
+version of the format, if to any.
+
+It changes what a released implementation resolves, and that implementation
+was not wrong by 3.1.2: its host's ordinary numeric conversion does yield an
+integer, and "the numeric value of the key" (section 11.1) reads as naturally
+of the integer as of the double. But a message two implementations resolve
+differently is one the format had not settled, and what the released
+reference implementation resolves stays as it was; the one implementation
+that parts from it follows, for integers past 2^53, for `-0` and for such a
+product. A message that must tell two integers past 2^53 apart compares them
+as text, with `eq` or `ne`, which never convert them.

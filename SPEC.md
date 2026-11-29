@@ -249,6 +249,17 @@ yield a number MUST be treated as a failed comparison, never as an error. A
 conversion that yields NaN yields no number, though the host may type NaN as
 one: it orders against nothing, so it cannot be compared.
 
+A number is compared as a double, an IEEE 754 binary64 value, whatever kind of
+number the host's conversion yields. Where it yields another kind — an integer
+for integer text, say, which holds `9007199254740993` where no double does —
+the implementation converts that number to the double nearest it, the even one
+of two as near (IEEE 754 roundTiesToEven), and compares the double. So
+`9007199254740993` and `9007199254740992` are one number, as `2` and `2.0`
+are: a value of the one is neither less nor greater than a key of the other,
+and two such keys tie (section 11.1). That double is also the number a
+formatting modifier is handed, and the number `currency` multiplies
+(section 11.2).
+
 An implementation MUST return a string, including when the message it was given
 was not one.
 
