@@ -1,6 +1,6 @@
 # Changelog
 
-### 4.3.0 (Unreleased)
+## 4.3.0
 
 The set pins that a number is a double, which revision 3.1.3 of the
 specification states (section 4, `RULINGS.md` B.8). Nothing the reference
