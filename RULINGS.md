@@ -575,9 +575,9 @@ selection makes (section 11.5).
 It is a SHOULD rather than a MUST because the words it narrows let a lenient
 host conform: under 3.1.0 an implementation that rendered
 `¤10.00` met every requirement the document states, and within version 3 what
-a message resolves to does not change, but for the two exceptions the README's
+a message resolves to does not change, but for the exceptions the README's
 *Status* names, the bound on the text one serialization writes and a recursion
-on a host no released implementation runs on. A later
+on a host no released implementation runs on among them. A later
 version of the format makes it
 a MUST, with cases in the conformance set for a malformed locale and a
 missing currency; an implementation that already validates loses nothing by
@@ -996,3 +996,141 @@ reference implementation resolves stays as it was; the one implementation
 that parts from it follows, for integers past 2^53, for `-0` and for such a
 product. A message that must tell two integers past 2^53 apart compares them
 as text, with `eq` or `ne`, which never convert them.
+
+## B.9 Text longer than an implementation holds
+
+**Observed.** Section 13 charges a placeholder's result to the output limit
+and leaves the message's own text uncounted, so 3.1.3 asked for an output of a
+message of any length and 100000 characters more. A host's strings do not
+hold any length: V8 on a 64-bit machine holds 536870888 UTF-16 code units in
+one string, a 32-bit V8 2^28 - 16, and Bun's JavaScriptCore 2^31 - 1, while
+the Go, Rust and Python hosts hold what memory does. The texts the walk builds
+below the message, an option's value or a default, meet the same length
+before the output limit refuses the result that carries them, and so does the
+lower case section 11.1 maps a key or a value to: `İ` (U+0130) lowers to two
+code units, and V8 ends the process rather than raise where `toLowerCase`
+would build a string longer than it holds. `M` is 536870888, `x` a payload
+value of the length it names, `bbbbbbbbbb` ten characters of the message's own
+text:
+
+```notation
+"b" x (M - 10) + "{{x}}"                       x 100 characters
+    Bun, Go, Rust, Python             ->  the message and x, M + 90 characters
+    the reference implementation, V8  ->  throws RangeError
+{{a; default:{{x}}bbbbbbbbbb{{q:zz}};}}after   x M - 5 characters, a absent
+    Bun, Go, Rust, Python             ->  "after"; read-limit at {{q:zz}},
+                                          output-limit (100000) at {{a}}
+    the reference implementation, V8  ->  throws RangeError
+    PHP                               ->  "after"; read-limit (100000) and
+                                          output-limit (M) at {{q:zz}},
+                                          output-limit (100000) at {{a}}
+{{a; default:bbbbbbbbbb{{x}};}}after           x M - 5 characters, a absent
+    Bun, Go, Rust, Python             ->  "after"; output-limit (100000)
+                                          at {{a}}
+    the reference implementation, V8  ->  throws RangeError
+    PHP                               ->  "bbbbbbbbbbafter"; output-limit (M)
+                                          at {{x}}
+{{v:gt; 0:{{x}}bbbbbbbbbb; default:D;}}        v 1, x M - 5 characters
+    Bun, Go, Rust, Python, PHP        ->  ""; output-limit (100000) at {{v}}
+    the reference implementation, V8  ->  "D"; failed-modifier
+{{v:eq; a:A; default:D;}}                      v "İ" x 268435445
+    Bun                               ->  "D"
+    the reference implementation,
+      Node 22                         ->  the process ends (SIGSEGV)
+      Deno 2.9.6                      ->  "D"; failed-modifier
+```
+
+The reference implementation on V8 raised out of `resolve`, which section 13
+forbids, wherever the text it built at the message or on a fallback chain no
+modifier call encloses passed what V8 holds, and took the fallback chain with
+`failed-modifier` where the text was built inside a modifier call. Where the
+lower case of a key or a value passed what V8 holds, Node ended the process,
+which nothing a resolution does can contain, and Deno 2.9.6 raised, contained
+as `failed-modifier`. PHP bounds
+every level below the message at its documented `MAX_TEXT_LENGTH`, 536870888
+bytes, refusing a result that would carry its level's text past it. It
+answers `"after"` in the second shape only because `{{x}}` comes before the
+ten characters: `x` fits, and the default is refused whole at `{{a}}`. Written
+after them, in the third shape, `x` is the result refused, and the default
+renders without it. Its second limit at `{{q:zz}}` is a defect of that package
+against its own README, which refuses a placeholder below the message only
+where its result would carry its level's text past `MAX_TEXT_LENGTH`: the
+result of `{{q:zz}}`, already past the read limit, is empty and carries its
+level past nothing. Under this ruling that level is past the length PHP
+documents, so what it answers there is PHP's to document, and the defect
+stands against that documentation alone, apart from this ruling.
+
+**Ruling.** An implementation may document a text length, in the unit the output
+limit counts, no longer than the longest string its host holds, no shorter than
+100 000 000, and no shorter than twice the larger of the output and read limits
+it documents. The document stops settling what a resolution answers where a text
+it would build — the output, an option's value or a default on the way to it, or
+the lower case section 11.1 maps a key or a value to — is longer than that
+length: the implementation documents it (section 13). What holds everywhere is
+kept. The implementation does not raise, and the walk carries on; a placeholder
+refused for that reason resolves to the empty string or to its fallback chain,
+reported, where it is, under one of the codes of section 14.2; and the text of
+the message outside any placeholder renders, whatever its length, since a
+message the host holds is a string it holds. An implementation that documents no
+length is held to every rule of section 13 at any length, so one that raises
+past its host's longest string without documenting a length below it still
+breaks the section. The set holds no case that needs a text longer than that
+length (section 14.3): a case derived from an output or read limit needs one
+shorter than twice it, and no other case one longer than 100 000 000 units.
+
+A length the host alone sets would not have been enough. The reference
+implementation's pull request for this ruling documents 268435440 UTF-16 code
+units, 2^28 - 16, the longest string a 32-bit V8 holds, on every runtime, a
+64-bit V8 and Bun included, so that Node, Deno and Bun hold texts to one length
+on every machine Node 22 is built for, `linux-armv7l` and `win-x86` among them
+(the bound on a serialization stays the engine's own where that is shorter);
+the PHP implementation documents its `MAX_TEXT_LENGTH`, 536870888 bytes, far
+below what a PHP string holds. Each refuses texts a host it runs on holds, which
+a bound at the host's longest string would have made a defect again. The floor
+is what keeps the freedom from reaching the messages people write: every host
+named above holds more than 100 000 000 units, the least of them, a 32-bit V8,
+2^28 - 16; and below it every rule of section 13 holds as written, so a message
+whose own text and the values it reads leave room within it is owed the output
+limit's minimum in full.
+
+Three designs were tried first, each through the design check, and each was
+blocked.
+
+- **Room at every level** bounded each text the walk builds, the message's and
+  every option's and default's, at the host's longest string, refused as
+  `output-limit` naming that length. It reports at a placeholder whose text a
+  host that holds it never refused, and it changes what such a host answers:
+  the second shape's `"after"` becomes `"bbbbbbbbbbafter"`, the default
+  rendered without its first placeholder.
+- **A bound at the message alone**, with every level below it answering as a
+  host that holds the text, but where host code reads that text, which was a
+  failure in that code and so `failed-modifier`. "Host code" read two ways:
+  the document names by it the code the host supplies, and `gt` is the
+  format's own, so the `gt` row above resolved to `"D"` under one reading and
+  to `""` under the other. Taking `"D"` adopted the answer of the one host
+  that cannot hold the text against five that answer `""`, changed what the
+  reference implementation answers on Bun below the message without saying
+  so, and had it refuse there a text Bun holds, which the design's own "nothing
+  below the message is bounded so" forbade. It also left open what a message
+  whose own text alone passes the bound renders.
+- **The same bound, with every level below the message held to the answer of
+  a host that holds the text**, a MUST per host, is the second design read
+  the other way. It asks a host that cannot hold a text to answer what holding
+  it would have answered, which it can only do by modelling a host it is not,
+  a bend, and it would have made the PHP
+  implementation's documented bound below the message a defect on no case the
+  set can hold.
+
+`SPEC.md` was never changed for this finding. What drew the findings were
+these three changes to the document, each proposed at the ladder's third step
+and blocked in the design check, the later ones on what the earlier had drawn.
+`AGENTS.md` (section 4, step 1) has "a place that draws an objection a third
+time goes up the ladder", and above the third step is only the last, so the
+document is narrowed. The order in which a conflict is settled does not decide
+it: no fixture of the released set and no earlier ruling speaks to such a
+text, the released parser has no one answer, raising on V8 and answering as a
+host that holds the text on Bun, and what most implementations do is the
+answer of a host that holds the text, which a host that cannot gives only by
+the bend the third design was. What the document gives up is an answer no
+fixture can pin and no two hosts' strings agree on; what it keeps is what
+every host can meet.

@@ -78,7 +78,7 @@ wrong should show as a translation that is wrong, not as a blank page.
 The specification is **stable**. Version 3 of the format is settled: within
 `curly-message-3`, what a message resolves to does not change, and an amendment
 that would change it belongs to a later version of the format rather than to
-this one. It has two exceptions. Section 13 of
+this one. It has three exceptions. Section 13 of
 [the specification](../SPEC.md) bounds the text one serialization writes, and a
 value whose text passes the bound an implementation documents is one no
 conversion can describe, however few nodes it visits, as a value the host's
@@ -87,8 +87,12 @@ on, one that ends the process at its limit on how deep a call stack goes and
 gives code neither an identity for a thread of execution nor state kept apart
 for each, a message that reaches itself through host code resolves to its
 fallback chain only where that code asks through a means the implementation
-hands it. Revisions of the document are tagged, beginning
-at `v1.0.0`.
+hands it. And what a resolution answers where a text it would build — the
+output, an option's value or a default on the way to it, or the lower case a
+comparison maps a key or a value to — is longer than a length the
+implementation documents, no shorter than 100 000 000 units and no longer than
+the longest string its host holds, is the implementation's to document. Revisions of the document are tagged,
+beginning at `v1.0.0`.
 
 The specification states version 3 and nothing else. Every revision of it is in
 the [changelog](../CHANGELOG.md), and the path from an earlier version of the
