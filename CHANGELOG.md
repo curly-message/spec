@@ -7,16 +7,51 @@ leaves the messages written for it alone — a modifier under a name no earlier
 revision defines, a conformance level an implementation opts into, and wording
 that states more precisely what the body already required. That promise is about
 messages: what an implementation answers where there is no message to resolve
-is outside it. It has two exceptions, which 3.1.1 makes and states: the bound on
-the text one serialization writes, and, on a host that ends the process at its
-limit on how deep a call stack goes and gives code neither an identity for a
-thread of execution nor state kept apart for each, a resolution that reaches
-itself through host code that asks through none of the means the implementation
-hands it.
+is outside it. It has three exceptions. 3.1.1 makes and states two: the bound
+on the text one serialization writes, and, on a host that ends the process at
+its limit on how deep a call stack goes and gives code neither an identity for
+a thread of execution nor state kept apart for each, a resolution that reaches
+itself through host code that asks through none of the means the
+implementation hands it. 3.1.4 makes the third: what a resolution answers past
+a text length the implementation documents, no shorter than 100 000 000 units
+and no longer than the longest string its host holds, is the implementation's
+to document.
 
 The conformance set keeps its own changelog under `conformance/`, and releases
 on its own line: it may release against a document that has not changed, and
 the document may be revised without it moving.
+
+### 3.1.4 (Unreleased)
+
+The document stops settling what a resolution answers where a text it would
+build — the output, an option's value or a default on the way to it, or the
+lower case section 11.1 maps a key or a value to — is longer than a length the
+implementation documents. 3.1.3 asked for an output of the message's own text
+and 100000 characters more, whatever the message's length, while a host's
+strings hold at most a length of their own, 536870888 UTF-16 code units on a
+64-bit V8; implementations answered it differently by host: the reference
+implementation raised out of `resolve` on V8, ended the process on Node where
+the lower case of a key or a value would pass that length, and answered as a
+host that holds the text on Bun, and the PHP implementation refused
+placeholders below the message at a bound of its own.
+
+* Section 13 lets an implementation document a text length, no longer than the
+  longest string its host holds, no shorter than 100 000 000 units and no
+  shorter than twice the larger of the output and read limits it documents, and
+  says that what a resolution answers past it is the implementation's to
+  document. It keeps what holds everywhere: the implementation does not raise
+  and the walk carries on, a placeholder refused for it resolves to the empty
+  string or its fallback chain and is reported under a code of section 14.2, and
+  the text of the message outside any placeholder renders. An implementation
+  that documents no such length is held to every rule of the section at any
+  length.
+* Section 14.3 says the set holds no case that needs a text longer than that
+  length: one derived from an output or read limit needs a text shorter than
+  twice it, and no other case one longer than 100 000 000 units.
+* The preface and the README's *Status* name it as the third exception to the
+  promise that what a message resolves to does not change. `RULINGS.md` B.9
+  records the hosts, the three designs the design check blocked, why the
+  document is narrowed and why the floor is 100 000 000.
 
 ## 3.1.3
 

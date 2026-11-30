@@ -20,17 +20,23 @@
 > what leaves the messages written today alone: a modifier under a name no
 > earlier revision defined, a conformance level an implementation opts into, and
 > wording that states more precisely what the body already required. The
-> promise has two exceptions, which a revision of this document made. One is
-> the one addition outside that list, section 13's bound on the text one
+> promise has three exceptions, each made by a revision of this document. One
+> is the one addition outside that list, section 13's bound on the text one
 > serialization writes: a value whose serialization writes more text than the
 > bound an implementation documents is one no conversion can describe, however
 > few nodes it visits, as a value the host's serializer refuses already was.
-> The other holds on a host no released implementation runs on, one that
+> The second holds on a host no released implementation runs on, one that
 > ends the process at its limit on how deep a call stack goes and gives code
 > neither an identity for a thread of execution nor state kept apart for each:
 > there, a message that reaches itself through host code resolves to its
 > fallback chain only where that code asks through a means the implementation
-> hands it (sections 13 and 14.2).
+> hands it (sections 13 and 14.2). The third is a question the document stops
+> settling: what a resolution answers where a text it would build — the
+> output, an option's value or a default on the way to it, or the lower case
+> section 11.1 maps a key or a value to — would be longer than a length the
+> implementation documents, no shorter than 100 000 000 units and no longer
+> than the host's longest string, is the implementation's to document
+> (section 13).
 >
 > This document states version 3 and nothing else. Three documents beside it
 > carry what it does not, and none of them is part of this specification:
@@ -1547,6 +1553,27 @@ An implementation MUST enforce all four of the following:
 These are minima. An implementation MAY permit more, and MUST document what it
 permits.
 
+A host's strings have a longest length, and the output limit leaves the
+message's own text uncounted, so a message the host holds may still ask for an
+output it cannot hold; a text the walk builds below the message, an option's
+value or a default, may pass that length before the output limit refuses the
+result that carries it; and so may the lower case section 11.1 maps a key or a
+value to, which can be longer than the text it maps. An implementation MAY
+therefore document a text length, in the unit the output limit counts, no longer
+than the longest string its host holds, no shorter than **100 000 000**, and no
+shorter than twice the larger of the output and read limits it documents. What a
+resolution answers where a text it would build — the output, an option's value
+or a default on the way to it, or the lower case section 11.1 maps a key or a
+value to — is longer than that length is not settled by this document: the
+implementation documents it. Three things hold there all the same. The
+implementation MUST NOT raise, and the walk carries on. A placeholder it refuses
+for that reason resolves to the empty string or to its fallback chain, and a
+report of it carries one of the codes of section 14.2. And the text of the
+message outside any placeholder renders, whatever its length, as it does
+everywhere: a message the host holds is a string the host holds. An
+implementation that documents no such length is held to every rule of this
+section at any length.
+
 A placeholder reaches at most one of the first two. One reached once the read
 limit is spent resolves to the empty string and produces nothing, so it cannot
 also reach the output limit, and one that reaches the output limit had the read
@@ -2112,7 +2139,13 @@ the cases that sit at a boundary, so an implementation that permits more than
 section 13's minima is exercised at the bounds it documents rather than at
 those minima. The bound on the text one serialization writes is not among them:
 the set derives no case from it, and the implementation's documentation is
-where it is stated (section 13).
+where it is stated (section 13). Neither is the text length section 13 lets an
+implementation document, and the set holds no case that needs a text longer than
+it: section 13 holds that length to 100 000 000 units and to twice the larger of
+the output and read limits the implementation documents, a case the set derives
+from one of those limits needs a text shorter than twice it, and no other case
+needs one longer than 100 000 000 units. Past that length, what a resolution
+answers is each implementation's to document.
 
 ## Appendix: the reference implementation
 

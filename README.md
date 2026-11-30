@@ -33,7 +33,8 @@ The specification is **stable**. Version 3 of the format is settled: within
 `curly-message-3`, what a message resolves to does not change, and an amendment
 that would change it belongs to a later version of the format rather than to
 this one. The promise is about messages: a caller that supplied none wrote
-nothing for the document to settle. It has two exceptions, which revision 3.1.1 makes. Section 13 of
+nothing for the document to settle. It has three exceptions. Revision 3.1.1
+makes two. Section 13 of
 [`SPEC.md`](./SPEC.md) bounds the text one serialization writes, and a value
 whose text passes the bound an implementation documents is one no conversion can
 describe, however few nodes it visits, as a value the host's serializer refuses
@@ -43,7 +44,12 @@ identity for a thread of execution nor state kept apart for each, a message that
 reaches itself through host code resolves to its fallback chain only where that
 code asks through a means the implementation hands it: asked for through none,
 the recursion is that code's to bound, where 3.1.0 had the implementation
-contain it and no implementation there could. Revisions of the document are tagged in
+contain it and no implementation there could. Revision 3.1.4 makes the third:
+what a resolution answers where a text it would build — the output, an
+option's value or a default on the way to it, or the lower case a comparison
+maps a key or a value to — would be longer than a length the implementation
+documents, no shorter than 100 000 000 units and no longer than the longest
+string its host holds, is the implementation's to document. Revisions of the document are tagged in
 this repository, beginning at `v1.0.0`, and [`CHANGELOG.md`](./CHANGELOG.md)
 says what each one changed. `SPEC.md` states version 3 and nothing else, and
 [`MIGRATIONS.md`](./MIGRATIONS.md) is the path from an earlier version of the
