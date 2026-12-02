@@ -145,7 +145,8 @@ name.
    Cargo feature, a Go module of its own, a Composer `suggest` — and the core
    builds, tests and resolves without it. Adding a dependency to the core, or
    an optional one beyond what an Intl level needs, is a blocking change —
-   stop and ask.
+   stop and ask. Which library a level opts into is the package's choice, a
+   faster one included, so long as it stays optional.
 2. **No breaking changes** to a released package's public surface or exported
    types.
 3. **No host coupling** (above). A dependency on a host library is a blocking
@@ -155,7 +156,9 @@ name.
    and for a JavaScript package its module format. The source touches no API
    beyond what the stated runtimes all share (for JavaScript, the `node:`
    modules Bun and Deno implement among them), and CI has a leg per stated
-   runtime or toolchain. Reaching beyond them, dropping a runtime, raising a
+   runtime or toolchain on at least one OS. An OS whose runners are scarce,
+   macOS, may run only some of them, as the repository's `AGENTS.md` says.
+   Reaching beyond them, dropping a runtime, raising a
    minimum version or changing the module format is a blocking change.
 5. **Generated output** — what a build writes (`dist/`, `_site/`, `target/`)
    — is never hand-edited and never committed. Generated source that a
