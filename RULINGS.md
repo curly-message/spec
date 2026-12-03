@@ -720,6 +720,18 @@ refuse to be read reports once, naming the message, and the count of a call's
 reports grows with the message and a fixed set of inputs, never with how many
 modifiers a host registered (section 14.3).
 
+Where a host configures an implementation once and calls it many times, the
+registry, the defaults and the channel are what it configured, not what it
+passed to the call: the Go, Rust, Python and PHP implementations take them when
+a parser is built, and the reference implementation reads them once, when its
+parser is created, from its 4.0.0 on. The count above holds either way. A call
+reads none of them again, and one that refused where it was read is still one
+input of every call, reported once by each, naming that call's message and id:
+a report says what a resolution lacked, and every resolution of that parser
+lacks it. Read once per call instead, a getter on a host's options ran on every
+call for what no call could change; that read is what the reference
+implementation stopped making.
+
 ## B.4 A call stack the implementation cannot see
 
 **Observed.** Section 13 counts resolutions in progress on one thread of

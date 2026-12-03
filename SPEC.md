@@ -2102,7 +2102,10 @@ What a call configures is no placeholder's input. The modifier registry
 channel, and the call's own inputs — the payload, the props, the locale and the
 message id, from the host container they arrive in where an implementation takes
 one (section 14.1) — are each read once for the call, before or apart from the
-walk, and each is one input of the call. One the host raises on where it is
+walk, and each is one input of the call. The registry, the defaults and the
+channel may instead be read once where the implementation is configured with
+them, before any call it makes; each call then counts each of them as an input
+it read, as it reports below. One the host raises on where it is
 read, or an entry of the registry it raises on, is absent: an input it would
 have held is not passed, and a modifier it would have registered is not
 registered. The implementation MUST NOT raise for it. It is reported as a value
