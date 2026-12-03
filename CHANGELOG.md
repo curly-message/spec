@@ -52,6 +52,14 @@ placeholders below the message at a bound of its own.
   promise that what a message resolves to does not change. `RULINGS.md` B.9
   records the hosts, the three designs the design check blocked, why the
   document is narrowed and why the floor is 100 000 000.
+* Section 14.3 says that the modifier registry, the formatting defaults and the
+  reporting channel may be read once where the implementation is configured
+  with them rather than once for each call, each call still counting each of
+  them as one input it read and reporting one that refused. The Go, Rust,
+  Python and PHP implementations already took them when a parser is built, and
+  the reference implementation reads them once from its 4.0.0. Nothing a
+  message resolves to, and no report a call makes, changes. `RULINGS.md` B.3
+  records why.
 
 ## 3.1.3
 
