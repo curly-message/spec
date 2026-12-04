@@ -21,7 +21,7 @@ The conformance set keeps its own changelog under `conformance/`, and releases
 on its own line: it may release against a document that has not changed, and
 the document may be revised without it moving.
 
-### 3.1.4 (Unreleased)
+## 3.1.4
 
 The document stops settling what a resolution answers where a text it would
 build — the output, an option's value or a default on the way to it, or the
