@@ -76,7 +76,7 @@ Repository map:
 | `conformance/fixtures/`, `conformance/schema/`, `conformance/index.json` | the set: fixtures pinned to sections, their JSON Schema, the manifest |
 | `conformance/src/` | the JavaScript runner and the loaders the package exports |
 | `conformance/bin/` | the `curly-message-conformance` command and the manifest writer |
-| `conformance/bench/` | the rows of the benchmark, the harness that measures them, and `check/`, the rows the harness is checked on |
+| `conformance/bench/` | the rows of the benchmark, the harness that measures them, `check/`, the rows the harness is checked on, and `kept.json`, the messages that size what a parser keeps (§11) |
 | `conformance/RUNNER.md`, `conformance/defects.json` | what a runner in another language is held to, and the deliberately wrong adapters it is audited against |
 | `site/` | the site's generator, its two own pages and the playground |
 | `site/bench/` | the rows of the site's benchmark, and its copies of the harness and of `check/` |
@@ -700,6 +700,40 @@ another language, the host's reserved members).
 - **Bounded work.** What a call costs grows with its input, never with a
   value outside it; a limit that keeps it so is load-bearing, and changing one
   is a format change in the parser and a blocking change elsewhere.
+- **What a parser keeps between calls is sized by measurement, in memory.** A
+  parser need not keep anything. One that keeps what it read of a message, so
+  that a message resolved again is not read again, has room for the 10 000
+  typical messages of `conformance/bench/kept.json`, within a bound on
+  everything its keeping retains (records, their table, marks and sightings),
+  per parser, or per process where the process keeps it, whatever the number
+  of threads, but for a fixed state each thread keeps to pace its lookups.
+  What it keeps beyond what a message's text settles, such as a request an
+  Intl modifier read, is inside that bound or under a fixed bound of its own,
+  in entries of bounded size. The bound counts bytes, or a unit each piece is
+  charged by at no less than the runtime holds for it; the tests measure that
+  where the runtime reports the memory retained, a heap total after a
+  collection included, and the README calls the charge an estimate where it
+  reports none. It is no resolution limit: raising or lowering it is no format
+  change, and a minor release of the package. A package whose most frequent
+  paths that room would make slower keeps the bound it had instead, and its
+  repository's `AGENTS.md` says so, with the counts that showed it; the bullet
+  below does not hold there.
+- **The bound is the typical messages' cost, with a fifth more.** Their cost
+  is measured on each 64-bit runtime version and OS the package's CI runs, in
+  the bound's unit; the tests pin the largest, and the bound lies between 1.1
+  and 1.3 times the pin: no more, since a host whose messages never come back
+  may spend all of it. The package's README states the bound and that it holds
+  the typical messages. Its tests admit each typical message directly, past
+  any draw or pacing, and assert that all 10 000 are kept and that their cost
+  on that leg is no more than the pin; a runtime that moves it past the pin is
+  measured again in the PR that brings it or that fixes the leg it turned red.
+  They also fill the bound with messages of each heaviest shape, repeated as
+  long as the package keeps a record of the message, whole or in part (a mark
+  alone is no record), and assert that what is retained stays within the
+  bound. The package holds a copy of the file where its tests read it, checked
+  against a sha256 it pins; a change to `spec`'s file changes every copy and
+  every pin in the same round, and a shape a package finds heavier for its
+  length joins `spec`'s file.
 - **Fail soft at the edges.** One throwing callback must not wipe a batch.
 - **Consumer-controlled text never meets a pattern that backtracks** — the
   parser's scan is hand-written for that reason. Don't add one that could;
