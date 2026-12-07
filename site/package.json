@@ -15,7 +15,7 @@
     "serve": "node --run build && node --watch-path=. build.mjs --serve"
   },
   "devDependencies": {
-    "@curly-message/parser": "^4.0.0",
+    "@curly-message/parser": "^4.1.0",
     "marked": "^18.0.12",
     "playwright-core": "1.65.0"
   }
