@@ -5,12 +5,12 @@ name: Benchmark
 # that touches what its package measures. It posts the table on the PR and in
 # the job's summary, and fails where the benchmark does: a row of the branch
 # that fails, or, unless the PR carries the `bench-accepted` label, a count
-# that grew, a row gone missing or changing kind, or a row that fails on the
-# base. The base is compared only where its commit has the package's
-# `bench/rows.mjs`; where it has none, as for the PR that adds the package or
-# its benchmark, or one that renames its directory, nothing is compared, and
-# only the branch's own benchmark can fail the job. `bench-label.yml` re-runs
-# it when that label changes.
+# that grew, a time significantly slower by over 10%, a row gone missing or
+# changing kind, or a row that fails on the base. The base is compared only
+# where its commit has the package's `bench/rows.mjs`; where it has none, as
+# for the PR that adds the package or its benchmark, or one that renames its
+# directory, nothing is compared, and only the branch's own benchmark can fail
+# the job. `bench-label.yml` re-runs it when that label changes.
 on:
   workflow_call:
     inputs:
@@ -22,7 +22,9 @@ on:
 jobs:
   Benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Several times what the benchmark takes: a change that slows every
+    # row measures each time twice, at its new pace.
+    timeout-minutes: 30
 
     steps:
       - name: Checkout the branch

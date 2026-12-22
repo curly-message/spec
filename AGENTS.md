@@ -266,7 +266,7 @@ change goes through this cycle:
    finding is **blocking** or a **note**. Blocking: a wrong result or report,
    a raise or state that outlives a call, a cost nothing bounds, a type that
    breaks a consumer, a false statement in a document. Anything else is a
-   note: a missing test, wording, a time within its spread. A cost that
+   note: a missing test, wording, a time marked `noise`. A cost that
    grows with a value outside the message is measured beside what the
    released parser pays for the same scenario: it is blocking where it is an
    order of magnitude above that, and a note within it, and a bound the
@@ -412,29 +412,37 @@ single implementation meets it.
   browser say, gives it back in its `close`. Each process that measures a row
   calls its `run` once, so what a row sets up is paid in each. Beside the
   harness, `bench/check/` holds rows that fail wherever two measurements share
-  a process, and the `check.mjs` that runs the harness on them, with a base
-  and without; it is the same in every package too, and each `bench.yml` runs
-  `check.mjs` before the benchmark.
+  a process, rows whose measurements are scripted, and the `check.mjs` that
+  runs the harness on both, holding the second to the verdict each is owed;
+  it is the same in every package too, and each `bench.yml` runs `check.mjs`
+  before the benchmark.
 - **Counts and times.** A count (calls, instantiations) is deterministic and
   gates, so a count is something that should not grow — never one that grows
-  with what the package legitimately holds, such as the cases of the set; a
-  time is measured base against change on one machine in one
-  session, each side in processes of its own taking samples by turn, and
-  reported with its spread.
-  The spread leaves out the lowest and highest quarter of the samples, rounded
-  down, so a busy neighbour neither hides nor flags a change.
+  with what the package legitimately holds, such as the cases of the set. It
+  is the lowest of four readings, and `noise` where the lowest is the same on
+  both sides and another reading is not.
+  A time is measured base against change on one machine in one session, each
+  side in processes of its own taking samples by turn, and reported with the
+  range of its samples without their lowest and highest quarter.
+- **What is noise is marked so.** A time is `slower` or `faster` where the
+  difference is significant at 99% between the processes of the two sides and
+  over 3%, in two measurements in a row; any other is `noise`, its difference
+  beside it. The 3% is one for every package, and `slower` by over 10% fails.
+  Both numbers stand in the harness: a package sets none of its own, and
+  neither is raised to let a change through.
 - **CI runs it on every PR** that touches what it measures and posts the
   table as a comment (on a PR from a fork, in the job's summary). A failing
   benchmark of the branch fails the job; so does a count that grew, a row gone
-  missing or changing kind, or a failing benchmark of the base — unless the PR
-  carries a `bench-accepted` label (a label change re-runs the job). The
-  workflow reads from the base commit whether the base has the package's
-  `bench/rows.mjs`, and passes `--compare` only then; where it has none, as
-  for the PR that adds the package or its rows, or one that renames its
-  directory, nothing is compared, so only a failing benchmark of the branch
-  fails the job. A `<dir>` that does not exist or has no `bench/rows.mjs`
-  fails the run, whatever the label. A size that grew and a time beyond its
-  spread are flagged for review.
+  missing or changing kind, a time `slower` by over 10%, or a failing benchmark
+  of the base — unless the PR carries a `bench-accepted` label (a label change
+  re-runs the job). The label is a deliberate exception: the PR says which
+  rows are slower or grew, and why that is accepted. The workflow reads from
+  the base commit whether the base has the package's `bench/rows.mjs`, and
+  passes `--compare` only then; where it has none, as for the PR that adds the
+  package or its rows, or one that renames its directory, nothing is compared,
+  so only a failing benchmark of the branch fails the job. A `<dir>` that does
+  not exist or has no `bench/rows.mjs` fails the run, whatever the label. A
+  size that grew and a time `slower` by 10% or less are flagged for review.
 - A hot path no row covers gets a row in the same PR.
 - The release workflow writes `BENCH.md` into the release commit, so each
   published version records its results.
