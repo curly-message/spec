@@ -157,7 +157,9 @@ name.
    beyond what the stated runtimes all share (for JavaScript, the `node:`
    modules Bun and Deno implement among them), and CI has a leg per stated
    runtime or toolchain on at least one OS. An OS whose runners are scarce,
-   macOS, may run only some of them, as the repository's `AGENTS.md` says.
+   macOS, may run only some of them, as the repository's `AGENTS.md` says,
+   and runs none on a pull request: its legs run on a push to `main`, before
+   a release is published, and by hand.
    Reaching beyond them, dropping a runtime, raising a
    minimum version or changing the module format is a blocking change.
 5. **Generated output** — what a build writes (`dist/`, `_site/`, `target/`)
@@ -853,7 +855,8 @@ imported here so they load automatically:
 Its CI:
 
 - `tests.yml`: the suite on each supported Node version × ubuntu, macOS,
-  Windows, plus a leg each on Bun and Deno, plus lint without `--fix`. It
+  Windows, plus a leg each on Bun and Deno, plus lint without `--fix`; on a
+  pull request without macOS, whose jobs GitHub places few of at once. It
   runs on every pull request whatever its base (no `branches` filter, so a
   stacked one is tested, and a fork's is once approved), on a push to `main`
   and by hand. A workflow filtered by path is never a required check: one it
