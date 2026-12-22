@@ -166,12 +166,14 @@ harness, the same file as `conformance/`'s.
 
 A keystroke's cost is not something any count shows: a layout that grows with
 the square of the placeholders takes as many passes, over as many boxes, as one
-that grows with them. So it is a time, and a time is never asserted: the
+that grows with them. So it is a time, and no test asserts one: the
 **Site benchmark** workflow (`.github/workflows/bench-site.yml`) measures a PR
 that touches the site, or the marks in [`brand/`](../brand) its pages draw,
-beside its base, and a keystroke slower beyond the spread is flagged in the
-table it posts on the PR, for review, rather than failing it. Run locally, the
-benchmark needs the browser that version of `playwright-core` drives:
+beside its base and posts the table on the PR. A keystroke that two
+measurements in a row find slower, by a difference significant at 99% and over
+3%, is marked `slower` there, and one slower by over 10% fails the check unless
+the PR carries the `bench-accepted` label. Run locally, the benchmark needs the
+browser that version of `playwright-core` drives:
 `npx playwright-core install chromium-headless-shell`.
 
 ## Deploying
