@@ -16,14 +16,14 @@ on:
           dist/index.d.ts
 
 jobs:
-  # GitHub places few macOS jobs at once, so a pull request runs none and waits
-  # for none.
+  # GitHub places few macOS jobs at once, so they run before a release and by
+  # hand alone: a pull request and a push wait for none.
   Tests:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         node-version: [22, 24]
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "windows-latest", "macOS-latest"]') }}
+        os: ${{ fromJSON(github.event_name != 'workflow_dispatch' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "windows-latest", "macOS-latest"]') }}
     defaults:
       run:
         working-directory: ${{ inputs.package }}
