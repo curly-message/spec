@@ -51,7 +51,7 @@ Tech stack — **ground truth, do not assume otherwise**:
 | Lint | ESLint flat config with `@stylistic`, run by a pre-commit hook | none |
 | Runtime dependencies | none | none shipped; the playground runs the parser the lockfile pins |
 | Supported runtimes | Node 22+, Bun, Deno 2 | Node 22 to build; any current browser |
-| CI | `tests-conformance.yml` (calls `tests.yml`), `bench-conformance.yml` (calls `bench.yml`) and `bench-label.yml`, `publish-conformance.yml` (calls `publish.yml`), `release-spec.yml` | `tests-site.yml`, `bench-site.yml` (calls `bench.yml`) and `bench-label.yml`, `site.yml` |
+| CI | `tests-conformance.yml` (calls `tests.yml`), `bench-conformance.yml` (calls `bench.yml`) and `bench-label.yml`, `publish-conformance.yml` (calls `publish.yml`), `release-spec.yml`, `rerun.yml` | `tests-site.yml`, `bench-site.yml` (calls `bench.yml`) and `bench-label.yml`, `site.yml` |
 
 Commands, run from the package directory:
 
