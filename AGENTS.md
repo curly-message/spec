@@ -863,6 +863,9 @@ Its CI:
   never a required check: one it skips stays pending and blocks the merge.
 - `bench.yml`: the benchmark of the PR against its base, posted as a comment;
   `bench-label.yml` re-runs it when `bench-accepted` changes.
+- `rerun.yml`: re-runs once the failed jobs of a test or publish run that failed
+  only because GitHub found no runner for them, unless its `release` job was
+  reached.
 - A publish workflow per package: trusted publishing, with `release` as the
   publisher's environment; `BENCH.md` written into the release commit; a
   GitHub release per package tag; and, after the tests, three jobs —
