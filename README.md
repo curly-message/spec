@@ -199,6 +199,10 @@ and the last takes that build as files. Of the three, only the second runs a
 dependency's code, and only the last holds the credentials, in the `release`
 environment.
 
+A release GitHub finds no runner for before its `release` job starts, macOS
+above all, is re-run once by itself (`rerun.yml`): nothing is published yet, and
+the jobs that passed are kept. A second time, **Re-run failed jobs** by hand.
+
 A release that stops after its tag exists is finished by **Re-run failed
 jobs** on its run, before any further release of the package and within 30
 days of the run or the build artifact's retention, whichever ends first: the
