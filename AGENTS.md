@@ -159,7 +159,10 @@ name.
    runtime or toolchain on at least one OS. An OS whose runners are scarce,
    macOS, may run only some of them, as the repository's `AGENTS.md` says,
    and runs none on a pull request or a push: its legs run before a release
-   is published, and by hand.
+   is published, and by hand. They run on Intel (`macos-15-intel`), whose
+   machines GitHub places sooner than Apple silicon's (`macos-latest`), but
+   where a repository's `AGENTS.md` says otherwise, and move to Apple silicon
+   before GitHub retires its Intel macOS in 2027.
    Reaching beyond them, dropping a runtime, raising a
    minimum version or changing the module format is a blocking change.
 5. **Generated output** — what a build writes (`dist/`, `_site/`, `target/`)
@@ -864,8 +867,8 @@ Its CI:
 
 - `tests.yml`: the suite on each supported Node version × ubuntu, macOS,
   Windows, plus a leg each on Bun and Deno, plus lint without `--fix`;
-  macOS, whose jobs GitHub places few of at once, before a release and by
-  hand alone. The workflow runs on every pull request whatever its base (no
+  macOS, whose jobs GitHub places few of at once, on Intel, before a release
+  and by hand alone. The workflow runs on every pull request whatever its base (no
   `branches` filter, so a stacked one is tested, and a fork's is once
   approved), on a push to `main` and by hand. A workflow filtered by path is
   never a required check: one it skips stays pending and blocks the merge.
